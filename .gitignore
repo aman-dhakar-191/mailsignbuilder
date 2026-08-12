@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+*.tsbuildinfo
+
+# generated locally by scripts/preview-starters.ts
+preview-starters.html
+.tmp-scripts/

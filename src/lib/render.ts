@@ -474,11 +474,20 @@ ${signature}
  * Wrap a signature for the preview iframe. The reset mimics a mail client's
  * blank canvas so the preview is not flattered by the app's own stylesheet.
  */
-export function renderPreviewDocument(signature: string, background = '#ffffff'): string {
+export function renderPreviewDocument(
+  signature: string,
+  options: { background?: string; clip?: boolean } = {},
+): string {
+  const { background = '#ffffff', clip = false } = options;
+
+  // Thumbnails clip; the full preview keeps its scrollbars, because a
+  // signature that overflows the simulated client width is worth seeing.
+  const overflow = clip ? 'overflow:hidden;' : '';
+
   return `<!doctype html>
 <html><head><meta charset="utf-8" />
 <style>
-  html,body{margin:0;padding:16px;background:${background};}
+  html,body{margin:0;padding:16px;background:${background};${overflow}}
   body{-webkit-text-size-adjust:100%;}
   img{max-width:100%;}
 </style>

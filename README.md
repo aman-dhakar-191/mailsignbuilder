@@ -123,5 +123,5 @@ scripts/preview-starters.ts   renders every starter to a static page for review
 Values typed into the form end up inside generated HTML, so everything is escaped on the way out,
 and URLs are restricted to `http`, `https`, `mailto` and `tel` — a `javascript:` or `data:` URL
 pasted into a link field is dropped rather than emitted. Templates arriving from a share link or
-an imported file are structurally validated before use, and the preview iframe runs with an empty
-`sandbox` attribute so nothing in a signature can execute.
+an imported file are structurally validated before use, and the preview iframe is sandboxed
+without `allow-scripts`, so nothing in a signature can execute.

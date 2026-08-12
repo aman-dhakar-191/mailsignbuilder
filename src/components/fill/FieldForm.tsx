@@ -28,6 +28,7 @@ export default function FieldForm({ fields, values, onChange }: Props) {
                 id={id}
                 value={value}
                 placeholder={field.placeholder}
+                help={field.help}
                 onChange={(next) => onChange(field.key, next)}
               />
             ) : field.type === 'multiline' ? (
@@ -62,7 +63,8 @@ export default function FieldForm({ fields, values, onChange }: Props) {
               />
             )}
 
-            {field.help && <p className="field-help">{field.help}</p>}
+            {/* Image fields render their own help, beside the matching source. */}
+            {field.help && field.type !== 'image' && <p className="field-help">{field.help}</p>}
           </div>
         );
       })}

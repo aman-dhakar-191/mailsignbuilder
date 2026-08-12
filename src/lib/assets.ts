@@ -10,18 +10,29 @@
  * Note the icons are PNG, not SVG: Outlook cannot render SVG images at all.
  */
 
-/** Fallback for non-browser contexts (the preview generator script). */
+/**
+ * Where these assets live once deployed. Also the fallback for contexts with
+ * no document (the preview generator script) and for local development.
+ */
 const PRODUCTION_ORIGIN = 'https://aman-dhakar-191.github.io/mailsignbuilder/';
+
+const LOCAL_HOSTS = /^(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)$/i;
 
 export function assetUrl(path: string): string {
   const clean = path.replace(/^\//, '');
+
   if (typeof document !== 'undefined' && document.baseURI) {
     try {
-      return new URL(clean, document.baseURI).href;
+      const resolved = new URL(clean, document.baseURI);
+      // A signature built on a dev server must not bake in a localhost URL —
+      // no recipient could load it. Point at the deployed copy of the same
+      // asset instead, so signatures made locally still work when sent.
+      if (!LOCAL_HOSTS.test(resolved.hostname)) return resolved.href;
     } catch {
       /* fall through to the production origin */
     }
   }
+
   return new URL(clean, PRODUCTION_ORIGIN).href;
 }
 

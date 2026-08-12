@@ -84,11 +84,11 @@ npm run preview:starters   # render all starters to preview-starters.html
 ## Deployment
 
 Pushing to `main` runs `.github/workflows/deploy.yml`, which tests, builds and publishes `dist/`
-to GitHub Pages.
+to GitHub Pages. The workflow enables Pages itself via `configure-pages`' `enablement` input, so
+a fresh fork deploys without anyone opening the repository settings first.
 
-**One-time setup:** in the repository, go to **Settings → Pages → Build and deployment** and set
-**Source** to **GitHub Actions**. The workflow cannot set this itself, and the deploy job fails
-without it.
+If that step ever fails with *"Get Pages site failed"*, enable it by hand instead: **Settings →
+Pages → Build and deployment → Source: GitHub Actions**.
 
 `vite.config.ts` sets `base: '/mailsignbuilder/'` so assets resolve under the project-pages
 subpath. Set `BASE_PATH=/` to build for a custom domain or a user-pages site. Routing uses

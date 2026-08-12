@@ -15,7 +15,7 @@ export default function TemplateCard({ template, values, children }: Props) {
   return (
     <article className="tpl-card">
       <div className="tpl-thumb">
-        <PreviewFrame html={html} width={null} />
+        <PreviewFrame html={html} thumbnail />
       </div>
       <div className="tpl-body">
         <h3>
